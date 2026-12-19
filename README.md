@@ -69,3 +69,25 @@ git add README.md           # Enregistrer ce compte rendu
 git commit -m "docs: expliquer les commandes et la résolution"
 ```
 
+### 4. Publier et examiner les changements
+
+Créer un dépôt GitHub vide du même nom et adapter le compte dans la commande suivante.
+
+```bash
+git remote add origin "https://github.com/VOTRE_COMPTE/$(basename "$PWD").git"
+git push -u origin main   # Publier la branche stable en premier
+git push -u origin --all  # Publier develop et les deux branches de fonctionnalité
+git branch -vv            # Contrôler le suivi des branches
+git diff --check main develop
+git diff --stat main develop
+```
+
+Dans GitHub, ouvrir une Pull Request de `develop` vers `main`. Relire les scripts et les résultats des tests. Choisir **Create a merge commit** pour conserver les deux historiques. Après la fusion, vérifier la copie locale.
+
+```bash
+git switch main
+git pull --ff-only origin main  # Récupérer le commit créé par GitHub
+git diff --exit-code develop main  # Une sortie vide indique des fichiers identiques
+git status --short              # Vérifier que le répertoire est propre
+git log --graph --oneline --all # Retrouver les branches et les fusions
+```
